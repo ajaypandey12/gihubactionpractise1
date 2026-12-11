@@ -4,7 +4,7 @@ on:
     branches: 
       - main
     paths:
-      - 'frontend/**'
+      - 
 jobs:
   first-job:
     runs-on: ubuntu-22.04
