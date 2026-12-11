@@ -21,35 +21,42 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # 2. Configure AWS credentials
+      # 2. Print GitHub repository identifiers
+      - name: Check GitHub Repository IDs
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Owner ID: $GITHUB_REPOSITORY_OWNER_ID"
+          echo "Repository ID: $GITHUB_REPOSITORY_ID"
+
+      # 3. Configure AWS credentials using OIDC
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::331195025550:role/GitHubActions-ECR-Role
           aws-region: us-east-1
 
-      # 3. Verify AWS identity
+      # 4. Verify AWS identity
       - name: Verify Credentials
         run: aws sts get-caller-identity
 
-      # 4. Login to ECR
+      # 5. Login to ECR
       - name: Login to ECR
         uses: aws-actions/amazon-ecr-login@v2
 
-      # 5. Build Docker image
+      # 6. Build Docker image
       - name: Build Docker Image
         run: |
           docker build \
             -t frontend:${{ github.sha }} \
             ./frontend
 
-      # 6. Tag Docker image
+      # 7. Tag Docker image
       - name: Tag Docker Image
         run: |
           docker tag frontend:${{ github.sha }} \
             331195025550.dkr.ecr.us-east-1.amazonaws.com/demorepo:${{ github.sha }}
 
-      # 7. Push Docker image
+      # 8. Push Docker image
       - name: Push Docker Image
         run: |
           docker push \
