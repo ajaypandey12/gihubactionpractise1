@@ -1,0 +1,16 @@
+name: first workflow
+on:
+  push: 
+    branches: 
+      - main
+    paths:
+      - 'frontend/**'
+jobs:
+  first-job:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: print message;
+        run: echo "hello gihutb workflow"
+      - name: show directory
+        run: ls -la
