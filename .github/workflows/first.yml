@@ -61,3 +61,22 @@ jobs:
         run: |
           docker push \
             331195025550.dkr.ecr.us-east-1.amazonaws.com/demorepo:${{ github.sha }}
+
+
+      - name: configuring credetial for deplyent to eks
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::331195025550:role/GitHubActions-EKS-Deploy-Role
+          aws-region: us-east-1
+          
+      
+
+
+
+
+
+
+
+
+
+            
